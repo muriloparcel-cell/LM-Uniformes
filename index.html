@@ -2,9 +2,14 @@
 <html lang="pt-BR">
 
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UniEscolar — Uniformes SESI</title>
+  <title>LM Uniformes — Uniformes SESI</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -23,12 +28,77 @@
 
   <!-- 2. Banner Principal -->
   <section class="hero">
-    <div class="container">
-      <span class="hero-badge">Atendimento Veloz</span>
+    
+    <!-- Esteira horizontal semi-transparente restrita ao banner -->
+    <div class="hero-bg-esteira" aria-hidden="true">
+      <div class="esteira-track">
+        <!-- Bloco 1 -->
+        <img src="./assets/camiseta.jpeg" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Calça+SESI" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Blusa+SESI" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Bermuda+SESI" alt="">
+        
+        <!-- Bloco 2 (cópia exata para o loop infinito não dar salto) -->
+        <img src="./assets/camiseta.jpeg" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Calça+SESI" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Blusa+SESI" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Bermuda+SESI" alt="">
+
+        <!-- Bloco 3 (cópia exata para o loop infinito não dar salto) -->
+        <img src="./assets/camiseta.jpeg" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Calça+SESI" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Blusa+SESI" alt="">
+        <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Bermuda+SESI" alt="">
+      </div>
+    </div>
+
+    <!-- Conteúdo principal do banner -->
+    <div class="container hero-conteudo">
+      <span class="hero-badge">Retirada Rápida • Jardim Zaíra, Mauá</span>
       <h2>Uniformes Oficiais SESI</h2>
       <p>Escolha o uniforme perfeito abaixo para o estudante e faça seu pedido.</p>
       <div class="hero-actions">
         <a href="#sesi" class="btn btn-sesi">Ver Peças SESI</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 2.5 Diferenciais da Loja -->
+  <section class="diferenciais">
+    <div class="container">
+      <div class="diferenciais-grid">
+        <div class="dif-item">
+          <div class="dif-icone">✓</div>
+          <div>
+            <h4>Padrão Oficial SESI</h4>
+            <p>Malha resistente que não desbota e não dá bolinha.</p>
+          </div>
+        </div>
+
+        <div class="dif-item">
+          <div class="dif-icone">📍</div>
+          <div>
+            <h4>Retirada em Mauá</h4>
+            <p>Atendimento direto no Jardim Zaíra com horário flexível.</p>
+          </div>
+        </div>
+
+        <div class="dif-item">
+          <div class="dif-icone">⇄</div>
+          <div>
+            <h4>Troca Facilitada</h4>
+            <p>Acertamos o tamanho sem burocracia (peça com etiqueta).</p>
+          </div>
+        </div>
+
+        <div class="dif-item">
+          <div class="dif-icone">💳</div>
+          <div>
+            <h4>Pagamento Fácil</h4>
+            <p>Aceitamos Pix, Cartão de Débito e Crédito na retirada.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -48,13 +118,12 @@
           <!-- Camiseta SESI -->
           <article class="card">
             <div class="foto-produto">
-              <img src="./assets/camiseta.jpeg"
-                alt="Camiseta Escolar SESI">
+              <img src="./assets/camiseta.jpeg" alt="Camiseta Escolar SESI">
             </div>
             <div class="card-body">
               <h4>Camiseta Escolar</h4>
               <p class="descricao">Malha confortável para uso diário.</p>
-              <p class="preco">R$ 49,90</p>
+              <p class="preco">R$ 40,00</p>
               <a href="https://wa.me/5511991383612?text=Olá, quero encomendar a Camiseta SESI" target="_blank"
                 class="btn-whats">Pedir no WhatsApp</a>
             </div>
@@ -130,6 +199,14 @@
             target="_blank" class="btn-whats">
             Iniciar Conversa no WhatsApp
           </a>
+          <!-- Mapa incorporado -->
+          <div class="mapa-loja">
+            <iframe
+              src="https://www.google.com/maps?q=Avenida+Benvenuto+Bagnara+395,+Jardim+Zaira,+Maua+-+SP&output=embed"
+              width="100%" height="180" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
         </div>
 
         <!-- Coluna 2: Formulário -->
@@ -150,6 +227,7 @@
               <label for="escola">Instituição</label>
               <select id="escola" name="escola">
                 <option value="sesi">SESI</option>
+                <option value="outro">Outro</option>
               </select>
             </div>
           </div>

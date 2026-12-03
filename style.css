@@ -30,7 +30,11 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, .logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 html {
@@ -96,48 +100,60 @@ body {
 }
 
 /* =========================================
-   3. BANNER PRINCIPAL (HERO)
+   3. BANNER PRINCIPAL (ESTEIRA HORIZONTAL)
    ========================================= */
 .hero {
+  position: relative;      /* Mantém as imagens presas apenas no banner */
+  overflow: hidden;        /* Corta o que sai das bordas do banner */
   background-color: #e9eff5;
   border-bottom: 1px solid #dce4ec;
   text-align: center;
   padding: 64px 20px;
 }
 
-.hero-badge {
-  display: inline-block;
-  background-color: var(--bg-superficie);
-  color: var(--cor-primaria);
-  border: 1px solid #cbd5e0;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 14px;
-}
-
-.hero h2 {
-  font-size: 32px;
-  color: #1e293b;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  font-size: 17px;
-  color: var(--texto-secundario);
-  max-width: 560px;
-  margin: 0 auto 28px;
-}
-
-.hero-actions {
+/* Container do fundo animado */
+.hero-bg-esteira {
+  position: absolute;
+  inset: 0;
   display: flex;
-  justify-content: center;
-  gap: 14px;
+  align-items: center;
+  z-index: 0;
+  pointer-events: none;    /* Não bloqueia cliques nos botões */
+  opacity: 0.16;           /* Semi-transparente para não atrapalhar o texto */
 }
 
+/* Faixa que desliza horizontalmente */
+.esteira-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: deslizarHorizontal 24s linear infinite;
+}
+
+.esteira-track img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+/* Animação contínua da direita para a esquerda */
+@keyframes deslizarHorizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Move exatamente metade da largura (o Bloco 1 inteiro + o gap) */
+    transform: translateX(calc(-50% - 14px));
+  }
+}
+
+/* Conteúdo na frente das imagens */
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+}
 /* =========================================
    4. BOTÕES PADRONIZADOS
    ========================================= */
@@ -203,8 +219,78 @@ body {
   background-color: var(--cor-whats-hover);
 }
 
+/* Botão secundário no Hero */
+.btn-secundario {
+  background-color: #ffffff;
+  color: var(--texto-principal);
+  border: 1px solid var(--borda);
+}
+
+.btn-secundario:hover {
+  background-color: var(--bg-suave);
+  border-color: #cbd5e1;
+}
+
 /* =========================================
-   5. CATÁLOGO POR INSTITUIÇÃO
+   5. FAIXA DE DIFERENCIAIS DA LOJA
+   ========================================= */
+.diferenciais {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--borda);
+  padding: 28px 0;
+}
+
+.diferenciais-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.dif-icone {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  background-color: var(--bg-sesi);
+  color: var(--cor-sesi);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.dif-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--texto-principal);
+  margin-bottom: 2px;
+}
+
+.dif-item p {
+  font-size: 13px;
+  color: var(--texto-secundario);
+  line-height: 1.4;
+}
+
+/* =========================================
+   6. MAPA NA SEÇÃO DE CONTATO
+   ========================================= */
+.mapa-loja {
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+}
+
+/* =========================================
+   7. CATÁLOGO POR INSTITUIÇÃO
    ========================================= */
 .catalogo {
   padding: 50px 0 20px;
@@ -300,7 +386,7 @@ body {
 }
 
 /* =========================================
-   6. SEÇÃO DE CONTATO
+   8. SEÇÃO DE CONTATO
    ========================================= */
 .contato {
   background-color: var(--bg-superficie);
@@ -397,7 +483,7 @@ body {
 }
 
 /* =========================================
-   7. RODAPÉ E RESPONSIVIDADE
+   9. RODAPÉ E RESPONSIVIDADE
    ========================================= */
 .footer {
   background-color: #373838;
