@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniEscolar — Uniformes SESI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 1. Cabeçalho -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">LM<span> Uniformes</span></a>
+      <nav class="nav">
+        <a href="#sesi">Uniformes SESI</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Banner Principal -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Atendimento Veloz</span>
+      <h2>Uniformes Oficiais SESI</h2>
+      <p>Escolha o uniforme perfeito abaixo para o estudante e faça seu pedido.</p>
+      <div class="hero-actions">
+        <a href="#sesi" class="btn btn-sesi">Ver Peças SESI</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Catálogo Organizado por Escola -->
+  <main class="catalogo">
+    <div class="container">
+
+      <!-- Bloco SESI -->
+      <section id="sesi" class="grupo-escola">
+        <div class="grupo-header">
+          <span class="indicador indicador-sesi"></span>
+          <h3>Linha Escolar — SESI</h3>
+        </div>
+
+        <div class="grid">
+          <!-- Camiseta SESI -->
+          <article class="card">
+            <div class="foto-produto">
+              <img src="./assets/camiseta.jpeg"
+                alt="Camiseta Escolar SESI">
+            </div>
+            <div class="card-body">
+              <h4>Camiseta Escolar</h4>
+              <p class="descricao">Malha confortável para uso diário.</p>
+              <p class="preco">R$ 49,90</p>
+              <a href="https://wa.me/5511991383612?text=Olá, quero encomendar a Camiseta SESI" target="_blank"
+                class="btn-whats">Pedir no WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Calça SESI -->
+          <article class="card">
+            <div class="foto-produto">
+              <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Calça+SESI" alt="Calça Escolar SESI">
+            </div>
+            <div class="card-body">
+              <h4>Calça Escolar</h4>
+              <p class="descricao">Tecido resistente com costura reforçada.</p>
+              <p class="preco">R$ 69,90</p>
+              <a href="https://wa.me/5511991383612?text=Olá, quero encomendar a Calça SESI" target="_blank"
+                class="btn-whats">Pedir no WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Blusa SESI -->
+          <article class="card">
+            <div class="foto-produto">
+              <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Blusa+SESI" alt="Blusa Escolar SESI">
+            </div>
+            <div class="card-body">
+              <h4>Blusa Escolar</h4>
+              <p class="descricao">Ideal para dias frios, forro macio.</p>
+              <p class="preco">R$ 89,90</p>
+              <a href="https://wa.me/5511991383612?text=Olá, quero encomendar a Blusa SESI" target="_blank"
+                class="btn-whats">Pedir no WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Bermuda SESI -->
+          <article class="card">
+            <div class="foto-produto">
+              <img src="https://via.placeholder.com/300x300/EDF2F7/718096?text=Bermuda+SESI" alt="Bermuda Escolar SESI">
+            </div>
+            <div class="card-body">
+              <h4>Bermuda Escolar</h4>
+              <p class="descricao">Leve e prática para educação física.</p>
+              <p class="preco">R$ 59,90</p>
+              <a href="https://wa.me/5511991383612?text=Olá, quero encomendar a Bermuda SESI" target="_blank"
+                class="btn-whats">Pedir no WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 4. Seção de Contato -->
+  <section id="contato" class="contato">
+    <div class="container">
+      <div class="contato-header">
+        <h3>Atendimento e Encomendas</h3>
+        <p>Consulte disponibilidade de tamanhos ou envie sua dúvida diretamente para nossa equipe.</p>
+      </div>
+
+      <div class="contato-grid">
+        <!-- Coluna 1: Dados da Loja -->
+        <div class="box-contato">
+          <h4>Dados da Loja</h4>
+          <ul class="lista-info">
+            <li><strong>Endereço:</strong> Avenida Benvenuto Bagnara 395 casa 3 - Jardim Zaira - Mauá</li>
+            <li><strong>Seg. a Sex.:</strong> 08h às 17h</li>
+            <li><strong>Sábado:</strong> 09h às 13h</li>
+            <li><strong>WhatsApp:</strong> (11) 99138-3612</li>
+            <li><strong>E-mail:</strong> rogerioparcel@gmail.com</li>
+          </ul>
+          <a href="https://wa.me/5511991383612?text=Olá, gostaria de tirar uma dúvida sobre os uniformes"
+            target="_blank" class="btn-whats">
+            Iniciar Conversa no WhatsApp
+          </a>
+        </div>
+
+        <!-- Coluna 2: Formulário -->
+        <form class="box-contato form-contato" action="#" method="POST">
+          <h4>Envie uma Mensagem</h4>
+
+          <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required>
+          </div>
+
+          <div class="campo-duplo">
+            <div class="campo">
+              <label for="telefone">WhatsApp</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+            </div>
+            <div class="campo">
+              <label for="escola">Instituição</label>
+              <select id="escola" name="escola">
+                <option value="sesi">SESI</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Peça e tamanho desejado</label>
+            <textarea id="mensagem" name="mensagem" rows="3"
+              placeholder="Ex: Gostaria de reservar 2 camisetas SESI tamanho M." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primario btn-full">Enviar Solicitação</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Rodapé -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>LM Uniformes</strong> — Uniformes SESI</p>
+      <p>&copy; 2026 Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
