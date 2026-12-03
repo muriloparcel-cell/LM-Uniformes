@@ -39,12 +39,20 @@ h1, h2, h3, h4, .logo {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background-color: var(--bg-pagina);
   color: var(--texto-principal);
   line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 .container {
@@ -69,7 +77,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 72px;
+  min-height: 72px;
 }
 
 .logo {
@@ -94,6 +102,7 @@ body {
   color: var(--texto-secundario);
   font-size: 15px;
   font-weight: 600;
+  padding: 6px 2px;
   transition: color 0.2s;
 }
 
@@ -101,7 +110,6 @@ body {
   color: var(--cor-sesi);
 }
 
-/* CTA do WhatsApp no menu */
 .nav-btn-whats {
   background-color: var(--cor-whats);
   color: #ffffff;
@@ -111,6 +119,7 @@ body {
   padding: 10px 18px;
   border-radius: 8px;
   transition: background-color 0.2s, transform 0.2s;
+  white-space: nowrap;
 }
 
 .nav-btn-whats:hover {
@@ -118,45 +127,28 @@ body {
   transform: translateY(-1px);
 }
 
-@media (max-width: 720px) {
-  .header-content {
-    flex-direction: column;
-    height: auto;
-    padding: 14px 0;
-    gap: 12px;
-  }
-
-  .nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-}
-
 /* =========================================
    3. BANNER PRINCIPAL (ESTEIRA HORIZONTAL)
    ========================================= */
 .hero {
-  position: relative;      /* Mantém as imagens presas apenas no banner */
-  overflow: hidden;        /* Corta o que sai das bordas do banner */
+  position: relative;
+  overflow: hidden;
   background-color: #e9eff5;
   border-bottom: 1px solid #dce4ec;
   text-align: center;
   padding: 64px 20px;
 }
 
-/* Container do fundo animado */
 .hero-bg-esteira {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   z-index: 0;
-  pointer-events: none;    /* Não bloqueia cliques nos botões */
-  opacity: 0.16;           /* Semi-transparente para não atrapalhar o texto */
+  pointer-events: none;
+  opacity: 0.16;
 }
 
-/* Faixa que desliza horizontalmente */
 .esteira-track {
   display: flex;
   gap: 28px;
@@ -172,45 +164,77 @@ body {
   flex-shrink: 0;
 }
 
-/* Animação contínua da direita para a esquerda */
 @keyframes deslizarHorizontal {
   0% {
     transform: translateX(0);
   }
   100% {
-    /* Move exatamente metade da largura (o Bloco 1 inteiro + o gap) */
     transform: translateX(calc(-50% - 14px));
   }
 }
 
-/* Conteúdo na frente das imagens */
 .hero-conteudo {
   position: relative;
   z-index: 1;
 }
+
+.hero-badge {
+  display: inline-block;
+  background-color: #ffffff;
+  color: var(--cor-sesi);
+  border: 1px solid #eccaca;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+
+.hero h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 17px;
+  color: var(--texto-secundario);
+  max-width: 540px;
+  margin: 0 auto 28px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
 /* =========================================
    4. BOTÕES PADRONIZADOS
    ========================================= */
 .btn {
   display: inline-block;
-  padding: 12px 24px;
-  border-radius: 6px;
+  padding: 13px 26px;
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   border: none;
   cursor: pointer;
   transition: all 0.2s;
+  text-align: center;
 }
 
 .btn-sesi {
-  background-color: var(--bg-sesi);
-  color: var(--cor-sesi);
-  border: 1px solid #eccaca;
+  background-color: var(--cor-sesi);
+  color: #ffffff;
+  border: 1px solid var(--cor-sesi);
 }
 
 .btn-sesi:hover {
-  background-color: #f3d8d8;
+  background-color: #7f2222;
 }
 
 .btn-senai {
@@ -241,7 +265,7 @@ body {
   background-color: var(--cor-whats);
   color: #ffffff;
   text-decoration: none;
-  padding: 11px;
+  padding: 12px 14px;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
@@ -253,7 +277,6 @@ body {
   background-color: var(--cor-whats-hover);
 }
 
-/* Botão secundário no Hero */
 .btn-secundario {
   background-color: #ffffff;
   color: var(--texto-principal);
@@ -276,7 +299,7 @@ body {
 
 .diferenciais-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
@@ -317,10 +340,15 @@ body {
    6. MAPA NA SEÇÃO DE CONTATO
    ========================================= */
 .mapa-loja {
-  margin-bottom: 20px;
+  margin-top: 20px;
   border-radius: 8px;
   overflow: hidden;
   border: 1px solid var(--borda);
+}
+
+.mapa-loja iframe {
+  display: block;
+  width: 100%;
 }
 
 /* =========================================
@@ -364,7 +392,7 @@ body {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 22px;
 }
 
@@ -380,9 +408,10 @@ body {
 
 .foto-produto {
   width: 100%;
-  height: 210px;
+  aspect-ratio: 1 / 1;
   background-color: var(--bg-suave);
   border-bottom: 1px solid var(--borda);
+  overflow: hidden;
 }
 
 .foto-produto img {
@@ -445,7 +474,7 @@ body {
 
 .contato-grid {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: 1fr 1.2fr;
   gap: 28px;
   align-items: start;
 }
@@ -473,6 +502,8 @@ body {
   color: var(--texto-secundario);
   padding: 8px 0;
   border-bottom: 1px solid var(--borda);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .lista-info li:last-child {
@@ -501,12 +532,12 @@ body {
 .campo select,
 .campo textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 12px;
   border: 1px solid #cbd5e0;
   border-radius: 6px;
   background-color: #ffffff;
   color: var(--texto-principal);
-  font-size: 14px;
+  font-size: 16px; /* Evita zoom automático no iOS ao focar no campo */
 }
 
 .campo input:focus,
@@ -517,32 +548,127 @@ body {
 }
 
 /* =========================================
-   9. RODAPÉ E RESPONSIVIDADE
+   9. RODAPÉ
    ========================================= */
 .footer {
   background-color: #373838;
   color: #cbd5e0;
   text-align: center;
-  padding: 26px 0;
+  padding: 28px 20px;
   font-size: 14px;
 }
 
-@media (max-width: 720px) {
+/* =========================================
+   10. RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================= */
+
+/* Tablets (até 960px) */
+@media (max-width: 960px) {
+  .diferenciais-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .contato-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares (até 640px) */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
   .header-content {
     flex-direction: column;
     height: auto;
-    padding: 14px 0;
+    padding: 12px 0;
     gap: 10px;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .nav a:not(.nav-btn-whats) {
+    font-size: 14px;
+  }
+
+  .nav-btn-whats {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .hero {
+    padding: 44px 16px;
+  }
+
+  .hero h2 {
+    font-size: 26px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .esteira-track img {
+    width: 150px;
+    height: 150px;
   }
 
   .hero-actions {
     flex-direction: column;
-    max-width: 260px;
+    width: 100%;
+    max-width: 300px;
     margin: 0 auto;
   }
 
-  .contato-grid,
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .diferenciais-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .catalogo {
+    padding: 36px 0 12px;
+  }
+
+  .grupo-header h3 {
+    font-size: 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .foto-produto {
+    aspect-ratio: 4 / 3;
+  }
+
+  .contato {
+    padding: 44px 0;
+  }
+
+  .box-contato {
+    padding: 20px 16px;
+  }
+
   .campo-duplo {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 }
