@@ -57,37 +57,39 @@ body {
    2. CABEÇALHO E NAVEGAÇÃO
    ========================================= */
 .header {
-  background-color: var(--bg-superficie);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--borda);
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
 }
 
 .header-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 70px;
+  height: 72px;
 }
 
 .logo {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--texto-principal);
   text-decoration: none;
 }
 
 .logo span {
-  color: #983b3b;
+  color: var(--cor-sesi);
 }
 
 .nav {
   display: flex;
+  align-items: center;
   gap: 24px;
 }
 
-.nav a {
+.nav a:not(.nav-btn-whats) {
   text-decoration: none;
   color: var(--texto-secundario);
   font-size: 15px;
@@ -95,8 +97,40 @@ body {
   transition: color 0.2s;
 }
 
-.nav a:hover {
-  color: var(--cor-primaria);
+.nav a:not(.nav-btn-whats):hover {
+  color: var(--cor-sesi);
+}
+
+/* CTA do WhatsApp no menu */
+.nav-btn-whats {
+  background-color: var(--cor-whats);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.nav-btn-whats:hover {
+  background-color: var(--cor-whats-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+  .header-content {
+    flex-direction: column;
+    height: auto;
+    padding: 14px 0;
+    gap: 12px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
 }
 
 /* =========================================
